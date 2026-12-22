@@ -1,0 +1,9 @@
+﻿$f="C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
+$refs=Get-ChildItem work/sdk/ref/netstandard2.0/*.winmd | ForEach-Object { "/r:"+$_.FullName }
+& "$f\csc.exe" /utf8output /nologo /resource:friends.png,friends.png /resource:cat.ico,brand.ico /target:exe /main:Runner /optimize+ /out:work\Test.exe /r:System.Runtime.dll /r:System.Runtime.WindowsRuntime.dll /r:System.Runtime.InteropServices.WindowsRuntime.dll @refs Pulse.cs Test.cs
+
+
+
+
+
+
